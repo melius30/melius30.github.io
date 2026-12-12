@@ -16,9 +16,9 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: Roboto, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.6;
   color: var(--text);
   background: #fff;
   display: flex;
@@ -49,7 +49,9 @@ a:hover { color: var(--hover); text-decoration: underline; }
   font-weight: 300;
   color: var(--text);
 }
-.navbar .brand b { font-weight: 700; }
+.navbar .brand b { font-weight: 400; }
+.navbar .inner { min-height: 3.6rem; }
+.nav-links { margin-left: auto !important; }
 .navbar .brand:hover { text-decoration: none; color: var(--theme); }
 .nav-toggle {
   display: none;
@@ -63,15 +65,16 @@ a:hover { color: var(--hover); text-decoration: underline; }
 .nav-links { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
 .nav-links a {
   display: block;
-  padding: .5rem .6rem;
+  padding: .5rem .55rem;
   color: var(--text);
-  font-weight: 400;
+  font-weight: 300;
+  font-size: 1.15rem;
 }
 .nav-links a:hover { color: var(--theme); text-decoration: none; }
-.nav-links a.active { color: var(--theme); font-weight: 500; }
+.nav-links a.active { color: var(--theme); font-weight: 400; }
 
 @media (max-width: 640px) {
-  .nav-toggle { display: block; }
+  .nav-toggle { display: block; margin-left: auto; }
   .nav-links { display: none; flex-direction: column; width: 100%; padding-top: .5rem; }
   .nav-links.open { display: flex; }
 }
@@ -86,7 +89,7 @@ main {
 }
 
 .post-title {
-  font-size: 2.6rem;
+  font-size: 3rem;
   font-weight: 300;
   margin: 0;
   line-height: 1.2;
@@ -94,6 +97,7 @@ main {
 .post-title b { font-weight: 700; }
 .post-description {
   color: var(--text-light);
+  font-weight: 300;
   margin: .3rem 0 1.5rem;
   font-size: 1.05rem;
 }
@@ -247,13 +251,13 @@ ul.clean li { margin-bottom: .45rem; }
 
 /* ---------- Footer ---------- */
 footer {
-  background: var(--footer-bg);
-  color: var(--footer-text);
-  text-align: center;
-  font-size: .8rem;
-  padding: .8rem 1rem;
+  border-top: 1px solid var(--divider);
+  font-size: .95rem;
+  font-weight: 300;
+  padding: 2rem 0 2.5rem;
+  margin-top: 2rem;
 }
-footer a { color: #fff; }
+footer .inner { max-width: 800px; margin: 0 auto; padding: 0 1rem; }
 
 @media (max-width: 576px) {
   .news th { width: 5.2rem; padding-right: .7rem; }
@@ -368,3 +372,19 @@ footer a { color: #fff; }
 @media (max-width: 576px) {
   .talks li { flex-direction: column; gap: .2rem; }
 }
+
+
+/* ---------- About page, al-folio style ---------- */
+.about .post-description { color: var(--text); font-size: 1.2rem; margin-bottom: 1.6rem; }
+.contact-icons {
+  text-align: center;
+  font-size: 4rem;
+  margin: 3rem 0 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.6rem;
+  line-height: 1;
+}
+.contact-icons a { color: var(--text); }
+.contact-icons a:hover { color: var(--theme); text-decoration: none; }
+@media (max-width: 576px) { .contact-icons { font-size: 2.8rem; gap: 1.1rem; } }
