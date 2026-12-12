@@ -1,356 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammad Elius - Personal Website</title> 
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.4;
-            color: #333;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        .container {
-            display: flex;
-            gap: 50px;
-            align-items: flex-start;
-        }
-        /* Sidebar styling */
-        .sidebar {
-            flex: 1;
-            text-align: center;
-            max-width: 250px;
-            position: sticky;
-            top: 40px;
-        }
-        .profile-img {
-            width: 150px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            object-fit: cover;
-        }
-        .sidebar h1 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            color: #003366;
-        }
-        .sidebar p {
-            font-size: 0.9rem;
-            margin: 5px 0;
-            color: #666;
-        }
-        .social-links {
-            margin-top: 25px;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-        .social-links a {
-            text-decoration: none;
-            color: #333;
-            font-size: 1.5rem;
-            transition: color 0.3s ease;
-        }
-        .social-links a:hover {
-            color: #0056b3;
-        }
-
-        /* Main content styling */
-        .main-content {
-            flex: 3;
-        }
-        h2 {
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-            margin-top: 30px;
-            color: #003366;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        .highlight {
-            color: #0056b3;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .date-tag {
-            font-weight: bold;
-            color: #555;
-        }
-
-        /* Experience, Services, Awards */
-        .exp-item {
-            margin-bottom: 16px;
-        }
-        .exp-item .role {
-            font-weight: bold;
-            color: #222;
-            display: block;
-        }
-        .exp-item .org {
-            display: block;
-        }
-        .exp-item .date {
-            display: block;
-            color: #666;
-            font-size: 0.92rem;
-        }
-        .sub-heading {
-            margin: 18px 0 6px;
-            font-size: 1.05rem;
-            color: #333;
-        }
-
-        /* Responsive design for mobile */
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-                align-items: center;
-            }
-            .sidebar {
-                max-width: 100%;
-                position: static;
-                margin-bottom: 40px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research | Muhammad Elius</title>
+  <meta name="description" content="Muhammad Elius, PhD candidate at UC Berkeley working on landfill methane emission monitoring with atmospheric modeling and Bayesian inversion.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="navbar">
+    <div class="inner">
+      <a class="brand" href="index.html"><b>Muhammad</b> Elius</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html">About</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="research.html" class="active">Research</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="Elius_Resume_Oct_2026.pdf" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+    </div>
+  </header>
 
-    <div class="container">
-        <div class="sidebar">
-            <img src="github_image.jpeg" alt="Muhammad Elius" class="profile-img">
-            <h1>Muhammad Elius</h1>
-            <p>PhD Candidate</p>
-            <p>UC Berkeley</p>
-            <p>m_elius@berkeley.edu</p>
-            
-            <div class="social-links">
-                <a href="https://scholar.google.com/citations?view_op=list_works&hl=en&user=fR1JqbsAAAAJ" target="_blank" title="Google Scholar">
-                    <i class="fas fa-graduation-cap"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/muhammad-elius-b8b76017a/" target="_blank" title="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://github.com/melius30" target="_blank" title="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="Elius_Resume_Oct_2026.pdf" target="_blank" title="Download CV">
-                    <i class="far fa-file-pdf"></i>
+  <main>
 
-                </a>
-            </div>
+    <div class="post-header">
+      <h1 class="post-title">Research</h1>
+      <p class="post-description">From a site-scale model of a landfill to methane emission estimates that operators and regulators can act on, in five steps.</p>
+    </div>
+
+    <div class="steps">
+
+      <!-- STEP 1 -->
+      <section class="step" id="why">
+        <div class="num">1</div>
+        <h2>Why model landfill methane?</h2>
+        <span class="tag">Motivation</span>
+        <p>
+          Methane is a short-lived but powerful greenhouse gas, and landfills are one of its largest human-made sources. As buried organic waste such as food, yard waste and paper breaks down without oxygen, it produces methane. That methane escapes both diffusely through the landfill cover and from concentrated hot spots such as cover cracks or gaps in the gas collection system.
+        </p>
+        <div class="stat-row">
+          <div class="stat"><div class="big">3rd</div><div class="lbl">largest source of human-related methane in the U.S. (MSW landfills)</div></div>
+          <div class="stat"><div class="big">~14%</div><div class="lbl">of U.S. human-related methane emissions in 2022</div></div>
+          <div class="stat"><div class="big">~28&times;</div><div class="lbl">the warming power of CO<sub>2</sub> over 100 years</div></div>
         </div>
+        <p>
+          The hard part is measurement. Emissions change from hour to hour with wind and atmospheric stability, differ between cover types, and are spread over a large area. Inventory estimates and short field campaigns can disagree widely. Continuous sensors and drones are now being deployed, but turning their readings into a reliable emission number needs a model of how methane moves through the atmosphere above and around the site. That is what my research builds.
+        </p>
+        <p class="sources">
+          Sources:
+          <a href="https://www.epa.gov/lmop/basic-information-about-landfill-gas" target="_blank" rel="noopener">EPA LMOP, Basic Information about Landfill Gas</a>;
+          <a href="https://www.epa.gov/system/files/documents/2024-06/epa_usda_methane_and_food_waste_fact_sheet.pdf" target="_blank" rel="noopener">EPA/USDA methane and food waste fact sheet</a>;
+          <a href="https://rmi.org/resources/waste-methane-101-driving-emissions-reductions-from-landfills/" target="_blank" rel="noopener">RMI, Waste Methane 101</a>.
+        </p>
+      </section>
 
-        <div class="main-content">
-            <section>
-                <h2>About Me</h2>
-                <p>
-                <p>
-		  I am a fourth-year PhD candidate in Civil and Environmental Engineering at the University of California, Berkeley, working in the Atmospheric Modeling Group with Prof. Fotini Katopodes Chow. My doctoral research develops physics-based approaches for continuous monitoring of methane emissions from municipal solid waste landfills. I build high-resolution digital twins of landfills using large-eddy simulation in WRF-Chem with wind-driven surface fluxes, and use them to design fenceline sensor networks and to test Bayesian inversion methods that turn sensor concentrations into zone-resolved emission estimates with quantified uncertainty. I also use these digital twins to evaluate drone-based methane flux measurements, assessing how flight patterns and atmospheric conditions affect the accuracy of whole-site emission estimates. This work is supported by an EPA STAR grant and an EREF PhD Scholarship, and aims to help landfill operators and regulators move from detecting methane leaks to locating and quantifying them.
-		  
-</p> Prior to pursuing my PhD, I earned a master’s degree in Mechanical Engineering from the University of Massachusetts Dartmouth in 2023. My master’s research centered on marine biofouling, where I investigated the performance and durability of superhydrophobic surfaces in marine environments. I completed my bachelor’s degree in Mechanical Engineering at Bangladesh University of Engineering and Technology (BUET) in 2019, with a research focus on computational fluid mechanics, particularly supersonic jet flows. From my early academic training to my current doctoral work, my research path reflects a growing commitment to applying engineering tools to address pressing environmental challenges and to advancing sustainable climate solutions.
-                </p>
-            </section>
+      <!-- STEP 2 -->
+      <section class="step" id="digital-twin">
+        <div class="num">2</div>
+        <h2>A digital twin of the landfill</h2>
+        <span class="tag">WRF-Chem large-eddy simulation</span>
+        <p>
+          I build high-resolution digital twins of real landfills using large-eddy simulation (LES) in WRF-Chem. Each cover zone (daily, intermediate and final cover) is tracked as its own methane tracer. Surface emissions are wind-driven: they rise with daytime turbulence and fall under stable nighttime conditions, using an exchange coefficient diagnosed from the WRF surface layer.
+        </p>
+        <figure class="media">
+          <video src="digital_twin.mp4" poster="fenceline_sensor.png" autoplay muted loop playsinline controls></video>
+          <figcaption>Simulated methane plume from the landfill digital twin (WRF-Chem LES).</figcaption>
+        </figure>
+        <p>
+          I validate the model against field data from California landfills, including a tracer-release campaign at Kiefer Landfill. Once validated, the digital twin works as a virtual test site: we know the true emission rate, so we can test any measurement method against it.
+        </p>
+      </section>
 
-            <section>
-                <h2>Research Interests</h2>
-                <ul>
-                    <li><b>Atmospheric Dispersion Modeling:</b> WRF-Chem LES; FastEddy and ERF (GPU-accelerated Scientific Computing) </li>
-                    <li><b>Methane Emissions:</b> Landfill CH₄ Dispersion, Fenceline Senesor Network, Source Characterization, Bayesian Inverse Modeling, Drone Flux Measurement</li>
-                    <li><b>Machine Learning:</b> Supervised and Unsupervised learning; Deep Learning (CNN, LSTM, PINN; TensorFlow); Genetic Algorithms</li>
-                    <li><b>Data Analysis & Geospatial Tools:</b> Python (NumPy, netCDF4, wrf-python, Matplotlib); MATLAB; Fortran; Bash; Git/GitHub; LaTeX,</li>
-                    <li><b>Geospatial & HPC:</b> QGIS; Savio HPC Cluster (Slurm Job Scheduling and Workflow Management)</li>
-		    <li><b>CFD, FEA & CAD:</b>  ANSYS Fluent; COMSOL Multiphysics; SolidWorks (3D CAD and Simulation)</li>
-                </ul>
-            </section>
+      <!-- STEP 3 -->
+      <section class="step" id="fenceline">
+        <div class="num">3</div>
+        <h2>Designing fenceline sensor networks</h2>
+        <span class="tag">Paper under review &middot; GWMS 2026 talk</span>
+        <p>
+          Fixed-point sensors at a landfill's fenceline can run continuously, but where they are placed decides what they can see. Using the digital twin, I evaluate how well different fenceline and community-scale sensor layouts detect emissions, optimize their placement, and study how fenceline readings relate to what nearby communities experience.
+        </p>
+        <div class="ref">
+          <span class="kind">Paper</span>
+          <b>M. Elius</b>, K. Yang, H. Gamarro, M. Delkash, R. Yazdani, P. Imhoff, F. K. Chow.
+          Performance evaluation and optimization of fenceline and community-scale sensor networks for continuous emission monitoring at municipal solid waste landfills.
+          <i>Waste Management</i>, under review (2026).
+        </div>
+        <div class="ref">
+          <span class="kind">Talk</span>
+          &ldquo;Performance Evaluation of Fixed-Point Continuous Methane Monitoring Networks at Municipal Solid Waste Landfills.&rdquo;
+          Global Waste Management Symposium (GWMS), Indian Wells, California, February 22&ndash;25, 2026.
+        </div>
+      </section>
 
-            <section>
-              <h2>News</h2>
-	      <ul>
+      <!-- STEP 4 -->
+      <section class="step" id="inversion">
+        <div class="num">4</div>
+        <h2>From concentrations to emissions: Bayesian inversion</h2>
+        <span class="tag">In preparation &middot; AGU 2026 poster</span>
+        <p>
+          Sensors measure concentrations, not emissions. I use the digital twin as the forward model, linking each cover zone's emissions to what every sensor should see, and then run Bayesian MCMC inversion to work backward from sensor data to zone-resolved emission rates. The result is an emission estimate with quantified uncertainty for each part of the landfill, not just a single site total.
+        </p>
+        <div class="ref">
+          <span class="kind">Poster</span>
+          <b>M. Elius</b> et al. &ldquo;Quantifying Methane Emissions at Landfills Using Bayesian Source Inversion and Fixed-Point Sensor Data.&rdquo;
+          AGU Annual Meeting 2026, San Francisco, California.
+        </div>
+      </section>
 
-<li>
-    <span class="date-tag">[Octobor 2026]</span>
-    Abstract accepted for AGU 2026! I will present my poster,
-    "Quantifying Methane Emissions at Landfills Using Bayesian Source                                                                                                                                              
-    Inversion and Fixed-Point Sensor Data," in San Francisco.
-</li>
+      <!-- STEP 5 -->
+      <section class="step" id="drone">
+        <div class="num">5</div>
+        <h2>Testing drone flux measurements</h2>
+        <span class="tag">EREF-funded project &middot; ongoing</span>
+        <p>
+          Drones that fly a downwind &ldquo;curtain&rdquo; are a fast way to estimate whole-site emissions, but the answer depends on when and how they fly. I fly virtual drones through the digital twin and compare their flux estimates with the known emission rate. This shows which atmospheric conditions and times of day give the most accurate results, and how much it matters that real emissions change with wind and stability.
+        </p>
+        <p>
+          This work is supported by the Environmental Research &amp; Education Foundation (EREF) PhD Scholarship.
+        </p>
+      </section>
 
-<li>
-            <span class="date-tag">[September 2026]</span>
-            Submitted my first PhD paper, "<i>Performance Evaluation and Optimization of Fenceline and Community-Scale
-Sensor Networks for Continuous Emission Monitoring at Municipal Solid
-Waste Landfills</i>," to <i>Waste Management</i>. It is currently under review.
-</li>
-
-<li>
-    <span class="date-tag">[August 2026]</span>
-    Passed my Ph.D. Qualifying Examination and advanced to Ph.D.
-    candidacy in Civil and Environmental Engineering!
-</li>
-
-<li>
-    <span class="date-tag">[June 2026]</span>
-    Renewed my EREF Scholarship for 2026 to support high-resolution
-    atmospheric modeling (WRF-Chem) of landfill methane emissions.
-</li>
-
-<li>
-    <span class="date-tag">[February 22–25, 2026]</span>
-    Presented my research, "Performance Evaluation of Fixed-Point
-    Continuous Methane Monitoring Networks at Municipal Solid Waste
-    Landfills," at the Global Waste Management Symposium (GWMS)
-    in Indian Wells, California.
-</li>
-
-<li>
-    <span class="date-tag">[September 2025]</span>
-    Awarded the 2025 EREF Scholarship to support high-resolution
-    atmospheric modeling (WRF-Chem) of landfill methane emissions.
-</li>
-
-<li>
-    <span class="date-tag">[May 2025]</span>
-    Passed my Ph.D. Preliminary Examination.
-</li>
-
-<li>
-    <span class="date-tag">[August 2023]</span>
-    Earned my M.S. in Mechanical Engineering from the
-    University of Massachusetts Dartmouth.
-</li>
-
-                </ul>
-          <section id="publications" style="max-width: 900px; margin: auto; padding: 20px; font-family: 'Calibri', sans-serif;">
-  <h2 style="border-bottom: 2px solid #333; padding-bottom: 10px;">Peer-Reviewed Publications</h2>
-
-   <div class="pub-item" style="display: flex; margin-bottom: 30px; align-items: start;">
-    <div class="pub-thumb" style="flex: 0 0 180px; margin-right: 20px;">
-      <img src="fenceline_sensor.png" alt="Landfill fenceline sensor network" style="width: 100%; border: 1px solid #ddd; border-radius: 4px;">
     </div>
-    <div class="pub-info">
-      <h3 style="margin: 0 0 5px 0; font-size: 1.1rem; color: #003262;">Performance evaluation and optimization of fenceline and community-scale sensor networks for continuous emission monitoring at municipal solid waste landfills</h3>
-      <p style="margin: 0; font-size: 0.95rem;"><strong>M. Elius</strong>, K. Yang, H. Gamarro, M. Delkash, R. Yazdani, P. Imhoff, F. K. Chow</p>
-      <p style="margin: 5px 0; font-style: italic; color: #555;">Waste Management, under review, 2026</p>
-    </div>
-   </div>
-   
-  <div class="pub-item" style="display: flex; margin-bottom: 30px; align-items: start;">
-    <div class="pub-thumb" style="flex: 0 0 180px; margin-right: 20px;">
-      <img src="Superhydrophobic_surface.png" alt="Gas Bubbles Adhesion Research" style="width: 100%; border: 1px solid #ddd; border-radius: 4px;">
-    </div>
-    <div class="pub-info">
-      <h3 style="margin: 0 0 5px 0; font-size: 1.1rem; color: #003262;">Impact of gas bubbles on bacterial adhesion on super-hydrophobic surfaces</h3>
-      <p style="margin: 0; font-size: 0.95rem;"><strong>M. Elius</strong>, S. Richard, K. Boyle, W.S. Chang, P. H. Moisander, H. Ling</p>
-      <p style="margin: 5px 0; font-style: italic; color: #555;">Results in Surfaces and Interfaces vol. 15, 100211, 2024</p>
-      <div class="pub-links" style="margin-top: 10px;">
-        <a href="Biofouling.pdf" style="text-decoration: none; background: #003262; color: white; padding: 4px 12px; border-radius: 3px; font-size: 0.85rem;">PDF</a>
-      </div>
-    </div>
-  </div>
 
-  <div class="pub-item" style="display: flex; margin-bottom: 30px; align-items: start;">
-    <div class="pub-thumb" style="flex: 0 0 180px; margin-right: 20px;">
-      <img src="Bacterial_motility.png" alt="Bacterial Motion Research" style="width: 100%; border: 1px solid #ddd; border-radius: 4px;">
-    </div>
-    <div class="pub-info">
-      <h3 style="margin: 0 0 5px 0; font-size: 1.1rem; color: #003262;">Comparison of 3D motion of bacteria with and without wall accumulation</h3>
-      <p style="margin: 0; font-size: 0.95rem;"><strong>M. Elius</strong>, K. Boyle, W.S. Chang, P. H. Moisander, H. Ling</p>
-      <p style="margin: 5px 0; font-style: italic; color: #555;">Physical Review E 108 (1): 014409, 2023</p>
-      <div class="pub-links" style="margin-top: 10px;">
-        <a href="bacterial_accomulation_wall.pdf" style="text-decoration: none; background: #003262; color: white; padding: 4px 12px; border-radius: 3px; font-size: 0.85rem;">PDF</a>
-      </div>
-    </div>
-  </div>
+    <h2 class="section">tools</h2>
+    <ul class="clean">
+      <li><b>Atmospheric modeling:</b> WRF-Chem LES; FastEddy and ERF (GPU-accelerated)</li>
+      <li><b>Inversion &amp; machine learning:</b> Bayesian MCMC (emcee); CNN, LSTM, PINN (TensorFlow); genetic algorithms</li>
+      <li><b>Data &amp; computing:</b> Python (NumPy, netCDF4, wrf-python, Matplotlib); MATLAB; Fortran; Bash; Git; LaTeX; QGIS; Savio HPC (Slurm)</li>
+      <li><b>CFD, FEA &amp; CAD:</b> ANSYS Fluent; COMSOL Multiphysics; SolidWorks</li>
+    </ul>
 
-  <div class="pub-item" style="display: flex; margin-bottom: 30px; align-items: start;">
-    <div class="pub-thumb" style="flex: 0 0 180px; margin-right: 20px;">
-      <img src="DHM_optics.png" alt="Hologram Plane Position Research" style="width: 100%; border: 1px solid #ddd; border-radius: 4px;">
-    </div>
-    <div class="pub-info">
-      <h3 style="margin: 0 0 5px 0; font-size: 1.1rem; color: #003262;">Effect of hologram plane position on particle tracking using digital holographic microscopy</h3>
-      <p style="margin: 0; font-size: 0.95rem;"><strong>M. Elius</strong> and Hangjian Ling</p>
-      <p style="margin: 5px 0; font-style: italic; color: #555;">Applied Optics, vol. 61, pp. 9415-9422, 2022</p>
-      <div class="pub-links" style="margin-top: 10px;">
-        <a href="optics.pdf" style="text-decoration: none; background: #003262; color: white; padding: 4px 12px; border-radius: 3px; font-size: 0.85rem;">PDF</a>
-      </div>
-    </div>
-  </div>
-</section>
+    <h2 class="section">funding</h2>
+    <ul class="clean">
+      <li>U.S. EPA Science to Achieve Results (STAR) grant</li>
+      <li>Environmental Research &amp; Education Foundation (EREF) PhD Scholarship</li>
+    </ul>
+  </main>
 
-            <!-- ===================== EXPERIENCE ===================== -->
-            <section id="experience">
-                <h2>Experience</h2>
-
-                <div class="exp-item">
-                    <span class="role">Graduate Student Researcher</span>
-                    <span class="org">Atmospheric Modeling Group, University of California, Berkeley</span>
-                    <span class="date">August 2023 – Present</span>
-                </div>
-
-                <div class="exp-item">
-                    <span class="role">Graduate Student Instructor — Environmental Fluid Mechanics (graduate)</span>
-                    <span class="org">Department of Civil and Environmental Engineering, UC Berkeley</span>
-                    <span class="date">Fall 2025</span>
-                </div>
-
-                <div class="exp-item">
-                    <span class="role">Graduate Student Instructor — E7: Introduction to Computer Programming for Scientists and Engineers</span>
-                    <span class="org">College of Engineering, UC Berkeley</span>
-                    <span class="date">Spring 2024</span>
-                </div>
-
-                <div class="exp-item">
-                    <span class="role">Research Assistant</span>
-                    <span class="org">Department of Mechanical Engineering, University of Massachusetts Dartmouth</span>
-                    <span class="date">August 2021 – August 2023</span>
-                </div>
-
-                <div class="exp-item">
-                    <span class="role">Lecturer</span>
-                    <span class="org">Daffodil International University, Dhaka, Bangladesh</span>
-                    <span class="date">January 2021 – May 2021</span>
-                </div>
-
-                <div class="exp-item">
-                    <span class="role">Research Assistant</span>
-                    <span class="org">Bangladesh University of Engineering and Technology (BUET), Dhaka, Bangladesh</span>
-                    <span class="date">April 2018 – May 2019</span>
-                </div>
-            </section>
-
-            <!-- ===================== SERVICES ===================== -->
-            <section id="services">
-                <h2>Services</h2>
-
-                <h4 class="sub-heading">Departmental Service</h4>
-                <ul>
-                    <li>Member, Environmental Engineering Seminar Committee, UC Berkeley</li>
-                </ul>
-
-                <h4 class="sub-heading">Community</h4>
-                <ul>
-                    <li>Treasurer, Bangladeshi Students and Scholars at Berkeley (BSSB)</li>
-                </ul>
-            </section>
-
-            <!-- ===================== AWARDS ===================== -->
-            <section id="awards">
-                <h2>Awards</h2>
-                <ul>
-                    <li><b>EREF PhD Scholarship</b>, Environmental Research &amp; Education Foundation (2025; renewed 2026)</li>
-                    <li><b>Dean's Scholarship</b>, Bangladesh University of Engineering and Technology (BUET): awarded for GPA above 3.75 in each of four undergraduate years</li>
-                </ul>
-            </section>
-
-        </div> </div> </body>
+  <footer>
+    &copy; Copyright 2026 Muhammad Elius. Layout based on the <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.
+  </footer>
+</body>
 </html>
