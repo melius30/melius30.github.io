@@ -34,27 +34,54 @@
     <section class="topic" id="digital-twin">
       <h2>Landfill digital twin</h2>
 
-      <p>
-        Municipal solid waste landfills are the third-largest human-caused source of methane in the United States. Landfill emissions are hard to pin down: they come from a large area, differ between cover types, and change from hour to hour with wind and atmospheric stability. Operators and regulators need accurate, continuous estimates to find leaks and cut emissions.
-      </p>
-      <p>
-        Field campaigns such as tracer correlation surveys, drone flights and aircraft overpasses each give only a short snapshot. They are expensive, carry large uncertainty, are rarely possible at night, and cannot cover a whole year. Most importantly, the true emission rate is never known, so there is no way to say which method is right.
-      </p>
-      <p>
-        To solve this, I build a <b>digital twin of the landfill</b>: a high-resolution simulation in which the emissions are known exactly. Any measurement method (fixed sensors, drones, tracer surveys) can be tested against it, for any hour of the day or night and any season.
+      <p class="lead">
+        A virtual landfill where we know exactly how much methane is leaking, so we can find out which ways of measuring it actually work.
       </p>
 
+      <p>
+        <b>The problem.</b> Landfills are the third-largest human-caused source of methane in the United States. Methane is a powerful greenhouse gas, over 80 times stronger than CO<sub>2</sub> in its first 20 years, and landfills can also release odorous, harmful gases such as hydrogen sulfide into nearby neighborhoods. But measuring how much a landfill emits is surprisingly hard. The gas leaks from hundreds of acres of ground, the leaks shift as the landfill is worked, and the amount changes hour by hour with the weather.
+      </p>
+      <p>
+        Today, emissions are measured with mobile tracer surveys, drones, aircraft, satellites and eddy covariance flux towers. Most of these give only short daytime snapshots; they are costly and rarely run at night or through a whole year. Satellites need a clear-sky daytime overpass, and a flux tower sees only the part of the landfill upwind of it. So every estimate comes with considerable uncertainty, and it is hard to judge how well each method works.
+      </p>
+
+      <p>
+        <b>Our idea: a flight simulator for methane monitoring.</b> Pilots train in simulators before flying a real plane. We do the same for methane monitoring. We build a <b>digital twin</b> of a real landfill: a detailed computer simulation of the air over and around it, with the local terrain and the real weather of a given day. In the twin we control the emissions, so the right answer is always known. That lets us:
+      </p>
+      <ul class="clean">
+        <li><b>Test any measurement method</b> (fixed sensors, drones, tracer surveys) and see how close it gets to the true emission.</li>
+        <li><b>Look at any time:</b> day or night, calm or windy, any season, which is impossible or very costly in the field.</li>
+        <li><b>Plan before installing:</b> decide where sensors should go, or when drones should fly, before spending money on equipment.</li>
+      </ul>
+
       <figure>
-        <img src="landfill3_wrfchem_les_ch4_plume_surface.gif" alt="Animation of the simulated surface methane plume over the landfill">
-        <figcaption>Animation: Surface CH<sub>4</sub> plume from a WRF-Chem large-eddy simulation of California Landfill 3.</figcaption>
+        <img src="landfill3_wrfchem_les_ch4_plume_surface.gif" alt="Animation of the simulated methane plume drifting away from the landfill with the wind">
+        <figcaption>Animation: Methane (colors) drifting away from California Landfill 3 with the wind (arrows) in the digital twin. Watch the plume change direction and strength as the weather changes through the day.</figcaption>
       </figure>
 
       <p>
-        The digital twin uses WRF-Chem with nested domains that zoom from the regional weather down to a 30 m large-eddy simulation (LES) over the landfill. LES resolves the turbulent eddies that carry methane across and away from the site. Each landfill module is released as its own methane tracer, so the contribution of every part of the landfill can be followed separately. Surface fluxes are wind-driven: they increase with daytime turbulence and decrease under stable nighttime conditions. I validate the model against weather-station data, a controlled tracer (acetylene) release and mobile methane transects.
+        We make sure the twin behaves like the real landfill. A harmless tracer gas released in the field checks that the model carries gas the right way. Then the model's methane emissions are calibrated against methane measured by a vehicle driving downwind of the landfill.
       </p>
 
+      <details class="model-details">
+        <summary>Model details</summary>
+        <figure>
+          <img src="domain_setup.png" alt="Nested WRF-Chem modeling domains: 300 m outer domain and 30 m LES inner domain">
+          <figcaption>Figure: Nested WRF-Chem domains: the 300 m outer domain (d01) and the 30 m large-eddy simulation domain (d02) centered on the landfill (+). Colors show terrain elevation.</figcaption>
+        </figure>
+        <p>
+          The digital twin runs WRF-Chem in large-eddy simulation (LES) mode with two nested domains. The outer domain (300 m grid spacing, about 90 km across) carries the regional weather, driven by NOAA HRRR analysis fields. The inner domain (30 m grid spacing, about 9 km across) covers the landfill and its surroundings and resolves the turbulent eddies that carry and meander methane plumes, including calm-night pooling that Gaussian plume models cannot capture. Near the ground the vertical spacing is 5 m, so the lowest model level sits at 2.5 m, the height of typical fenceline sensors. The model uses 30 m terrain merged with recent topographic surveys of the landfill, and each simulation runs for 28 hours, including a 4-hour spin-up.
+        </p>
+        <p>
+          Each landfill cover zone is released as its own methane tracer, so the contribution of every part of the landfill can be followed separately. Surface fluxes are wind-driven: they rise with daytime turbulence and fall under stable nighttime conditions. Transport is checked against a controlled acetylene release, and zone fluxes are scaled to match a downwind mobile methane transect; after that, the wind-driven formulation makes emissions vary in space and time.
+        </p>
+      </details>
+
       <p class="relevant">
-        <b>Relevant presentations:</b> Imhoff, Elius et al., AGU Fall Meeting 2025, &ldquo;Digital twins to understand methane emissions from landfills.&rdquo;
+        <b>Relevant publications and presentations:</b>
+        Elius et al., <i>Waste Management</i> (under review);
+        Elius et al., 10th Global Waste Management Symposium 2026, &ldquo;Fixed point methane monitoring for landfill emissions detection&rdquo;;
+        Imhoff, Elius et al., AGU Fall Meeting 2025, &ldquo;Digital twins to understand methane emissions from landfills.&rdquo;
       </p>
     </section>
 
@@ -71,17 +98,22 @@
         Fixed-point sensors around a landfill measure methane continuously, but they record concentrations, not emissions. Can these concentrations quantify the total landfill emission and each module's contribution, with uncertainty?
       </p>
       <p>
-        I answer this with Bayesian Markov chain Monte Carlo (MCMC) inversion inside the digital twin. Twenty sensors sample the simulated plume, and the inversion estimates the emission rate of each of the seven landfill modules. I compare two forward models that link emissions to sensor concentrations: the WRF-Chem LES itself, which is accurate but computationally expensive, and a Gaussian plume model, which is fast and widely used in practice.
+        This work answers that question with Bayesian Markov chain Monte Carlo (MCMC) inversion inside the digital twin. Twenty virtual sensors sample the simulated plume, and the inversion estimates the emission rate of each of the seven landfill modules. Two forward models that link emissions to sensor concentrations are compared: the WRF-Chem LES itself, which is accurate but computationally expensive, and a Gaussian plume model, which is fast and widely used in practice.
       </p>
       <p>
-        The WRF-based inversion recovers the true emissions to within about 2%. The Gaussian plume inversion is much cheaper but less accurate. Its error falls as observations are averaged over longer windows, to about 23% for 6-hour averages. Next, I am developing a fast surrogate model that aims for WRF-level accuracy at Gaussian-plume cost.
+        The WRF-based inversion recovers the true emissions to within about 2%. The Gaussian plume inversion is much cheaper but less accurate; its error falls as observations are averaged over longer windows, to about 23% for 6-hour averages.
       </p>
+      <p>
+        <b>Future work.</b>
+      </p>
+      <ul class="clean">
+        <li>Improving the Gaussian plume model so it performs better over short averaging windows.</li>
+        <li>Hotspot and gas-anomaly detection, so drones can be sent to survey specific modules instead of scanning the whole landfill.</li>
+      </ul>
 
       <p class="relevant">
-        <b>Relevant publications and presentations:</b>
-        Elius et al., <i>Waste Management</i> (under review), fenceline and community-scale sensor networks;
-        Elius et al., AGU Fall Meeting 2026 (poster);
-        Elius et al., Global Waste Management Symposium 2026.
+        <b>Relevant presentation:</b>
+        <a href="slides/AGU2026_poster.pdf" target="_blank" rel="noopener">Elius et al., AGU Fall Meeting 2026 (poster), &ldquo;Quantifying methane emissions at landfills using Bayesian source inversion and fixed-point sensor data.&rdquo;</a>
       </p>
     </section>
 
@@ -89,9 +121,9 @@
     <section class="topic" id="drone">
       <h2>Drone flux measurement</h2>
 
-      <div class="fig-row">
-        <figure style="flex: 0 0 38%; margin: 0;"><img src="drone_flux_curtain_schematic.png" alt="Schematic of a drone flux curtain downwind of a landfill"></figure>
-        <figure style="flex: 1; margin: 0;"><img src="drone_curtain_ch4.png" alt="Methane enhancement on a virtual drone flux curtain"></figure>
+      <div class="fig-pair">
+        <img style="flex: 1.402 1 0;" src="drone_flux_curtain_schematic.png" alt="Schematic of a drone flux curtain downwind of a landfill">
+        <img style="flex: 1.638 1 0;" src="drone_curtain_ch4.png" alt="Methane enhancement on a virtual drone flux curtain">
       </div>
       <figure><figcaption>Figure: (left) A drone flies stacked horizontal legs to build a vertical &ldquo;flux curtain&rdquo; downwind of the landfill. (right) CH<sub>4</sub> enhancement sampled on a virtual drone curtain in the digital twin.</figcaption></figure>
 
@@ -99,12 +131,15 @@
         Drones are a fast way to estimate whole-site emissions. A drone flies back and forth downwind of the landfill at increasing heights, measuring methane on a vertical curtain. The emission rate is the methane enhancement multiplied by the wind speed across the curtain, summed over the curtain area. The answer depends on when and how the drone flies.
       </p>
       <p>
-        I fly <b>virtual drones</b> through the digital twin. Legs start 1 m above ground and are spaced 7 m apart, with samples every 1 m along each leg. Each leg uses the next model output, so the plume keeps changing while the drone flies, as it does in the field. Because the true emission is known, I can measure the error of each flight and find the atmospheric conditions and times of day when drone flux measurements are most accurate. I also compare wind-driven emissions with constant emissions to see how much the result depends on emissions changing with the weather.
+        In this work, <b>virtual drones</b> fly through the digital twin. Legs start 1 m above ground and are spaced 7 m apart, with samples every 1 m along each leg. Each leg uses the next model output, so the plume keeps changing while the drone flies, as it does in the field. Because the true emission is known, the error of each flight can be measured directly, showing which atmospheric conditions and times of day give the most accurate drone flux estimates. Wind-driven emissions are also compared with constant emissions to see how much the result depends on emissions changing with the weather.
       </p>
 
-      <p class="relevant">
-        <b>Funding:</b> Environmental Research &amp; Education Foundation (EREF) PhD Scholarship. Paper in preparation.
-      </p>
+      <div class="funding">
+        <b>Funding:</b>
+        <span class="funder"><img src="eref_logo.png" alt="Environmental Research &amp; Education Foundation (EREF) logo" onerror="this.style.display='none'">Environmental Research &amp; Education Foundation (EREF) grant</span>
+        <span class="funder">U.S. EPA Science to Achieve Results (STAR) grant</span>
+      </div>
+      <p class="relevant">Paper in preparation.</p>
     </section>
   </main>
 

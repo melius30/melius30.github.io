@@ -388,3 +388,52 @@ footer .inner { max-width: 800px; margin: 0 auto; padding: 0 1rem; }
 .contact-icons a { color: var(--text); }
 .contact-icons a:hover { color: var(--theme); text-decoration: none; }
 @media (max-width: 576px) { .contact-icons { font-size: 2.8rem; gap: 1.1rem; } }
+
+/* ---------- Research topics (al-folio style) ---------- */
+.topic { margin: 2.6rem 0 3.4rem; }
+.topic h2 {
+  font-weight: 700;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin: 0 0 1.2rem;
+}
+.topic figure { margin: 0 0 1.4rem; }
+.topic figure img { max-width: 100%; display: block; }
+.topic figure.narrow img { max-width: 70%; }
+.topic .fig-row { display: flex; gap: 1rem; align-items: center; }
+.topic .fig-row img { min-width: 0; }
+.topic figcaption { font-style: italic; margin-top: .6rem; }
+.topic .relevant { margin-top: 1rem; }
+.topic .relevant b { font-weight: 700; }
+@media (max-width: 576px) {
+  .topic h2 { font-size: 1.7rem; }
+  .topic .fig-row { flex-direction: column; }
+  .topic figure.narrow img { max-width: 100%; }
+}
+
+/* ---------- Research: lead line and collapsible details ---------- */
+.topic .lead { font-size: 1.25rem; color: #333; margin-bottom: 1.4rem; }
+.model-details {
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+  padding: .7rem 1rem;
+  margin: 1.2rem 0;
+  background: #fafafa;
+}
+.model-details summary {
+  cursor: pointer;
+  font-weight: 400;
+  color: var(--theme);
+}
+.model-details[open] summary { margin-bottom: 1rem; }
+.model-details figure { margin-bottom: 1rem; }
+
+/* Two figures side by side at the same height (flex-grow = width/height of each image) */
+.fig-pair { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: .2rem; }
+.fig-pair img { min-width: 0; width: 100%; height: auto; display: block; }
+@media (max-width: 576px) { .fig-pair { flex-direction: column; } }
+
+/* Funding line with optional logos (a logo hides itself if its file is missing) */
+.funding { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: 1rem; }
+.funding .funder { display: inline-flex; align-items: center; gap: .6rem; }
+.funding .funder img { height: 48px; width: auto; }
