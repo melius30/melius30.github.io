@@ -437,3 +437,7 @@ footer .inner { max-width: 800px; margin: 0 auto; padding: 0 1rem; }
 .funding { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: 1rem; }
 .funding .funder { display: inline-flex; align-items: center; gap: .6rem; }
 .funding .funder img { height: 48px; width: auto; }
+
+/* ---------- Earlier research divider ---------- */
+.post-header.earlier { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--divider); }
+.topic .lead + figure, .topic h2 + .lead { margin-top: 0; }
